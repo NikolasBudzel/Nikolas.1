@@ -109,4 +109,21 @@ def uloha_15(N):
             break
     print(f"cislo {N} je prvocislo: {prvocislo}")
 
-#git Ide
+def sum_middle_digits(num):
+    num_digits = len(str(num))
+    mid_idx = num_digits // 2
+
+    sum = 0
+    while num > 0:
+        digit = num % 10
+        if num_digits % 2 == 0:
+            if mid_idx <= num_digits and mid_idx > 0:
+                sum += digit
+        else:
+            if mid_idx == num_digits:
+                sum += digit
+        num //= 10
+        num_digits -= 1
+    return sum
+
+print(sum_middle_digits(3939639393939939393))
