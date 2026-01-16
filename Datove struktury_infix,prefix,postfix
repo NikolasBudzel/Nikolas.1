@@ -1,0 +1,48 @@
+class Stack:
+    def __init__(self,zoznam):
+        self.zoznam = []
+
+    def push(self,item):
+        self.zoznam.append(item)
+
+    def is_empty(self):
+        if len(self.zoznam) == 0:
+            return True
+        else:
+            return False
+
+    def pop(self):
+        if not self.is_empty():
+            return self.zoznam.pop(-1)
+        else:
+            return False
+
+    def peek(self):
+        if not self.is_empty():
+            return self.zoznam[-1]
+        else:
+            return False
+
+    def size(self):
+        return len(self.zoznam)
+
+
+#binarny operator +,-,/,*
+#7-3 - je infix = je mezi cislami
+op_stack = Stack([])
+
+hodnoty = {"+":1, "-":1, "*":2, "/":2, "(":0, ")":0}
+output = list()
+
+vyraz = input("zadaj mi ciselny vyraz: ")
+
+tokeny = vyraz.split()
+
+for char in vyraz:
+    if char.isdigit():
+        output.append(int(char))
+    elif char == "(":
+        op_stack.push(char)
+    elif char == ")":
+
+print(output)
